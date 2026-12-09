@@ -24,6 +24,30 @@
           "value": "这个判据把任意独立实值随机变量的六个排序概率化为有限权重上的定规模三次方程组，也涵盖有零分量的分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Zeros are allowed in the candidate profile and weights. The six disjoint strict orders have sum-one probability in a realization, so ties occur with probability zero.",
+        "correspondence": {
+          "conclusion": "Every real realization of a simplex profile passes the test, and each passing profile has an independent realization on the finite space of label triples.",
+          "correspondence": "The first implication establishes necessity from any witness to the source existence question. The second produces such a witness from each passing profile, establishing an exact criterion.",
+          "definitions": "The target uses the paper’s decreasing role order and encodes each event with two strict real inequalities. The finite test uses three distributions on the common ordered Fin 15 label set.",
+          "hypotheses": "The profile lies in the full simplex. A realization uses measurable, mutually independent real variables on a common probability space. The test uses normalized nonnegative weights with a separate five-point cap for each role.",
+          "reviewer": "site-review-AldMPUA7P4lGrgc2x7EMcT6EZSvgZUMlx1qFZpq3nPc",
+          "scope": "The equivalence covers all six-coordinate simplex profiles including its boundary. The probabilistic necessity permits arbitrary measurable real laws.",
+          "source_statement": "Problem 5 and Equation (7) on printed page 6 ask which nonnegative six-coordinate vectors of sum one occur as strict ranking probabilities of independent real variables."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own rank table, ranking probabilities and finite test. The proof separately imports the pinned RankingProfileRealization module.",
+        "domains": "The real variables may have general measurable laws. Both the profile coordinates and the grid weights are real. The ordered labels stand for 1 through 15.",
+        "evidence": {
+          "audit_sha256": "6301b4d04ed85a085396639fa7a0be6aed44d6420c872a8d322cfede374119f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "722f2a25a57f42629ebfa6a24edaaaed8ebe9cb914119f454c4d05557a061105"
+        },
+        "nonvacuity": "Distinct deterministic values give simplex vertices and passing finite weights. Proposition 1 gives a realizable profile with a zero coordinate, and Example 11 gives an unrealizable profile.",
+        "preparer": "site-publication-e765558c3b17632c0c27d1d32c44039b93d44292",
+        "reviewer": "site-review-AldMPUA7P4lGrgc2x7EMcT6EZSvgZUMlx1qFZpq3nPc",
+        "source_sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a",
+        "target_digest": "d3cc0967572be295957d5414d4df2951a13749365ed06e46af2b9a267f93c5e8"
+      },
       "source": {
         "authors": [
           "Sándor Bozóki",
@@ -36,7 +60,7 @@
         "revision": "e765558c3b17632c0c27d1d32c44039b93d44292",
         "sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3cc0967572be295957d5414d4df2951a13749365ed06e46af2b9a267f93c5e8"
     }
   }
