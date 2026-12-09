@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak inequality admits zero coordinates, and each simplex vertex meets the sum-one constraint.",
+      "clause": "simplex",
+      "conclusion": "Both implications of the criterion must hold for every vector satisfying the simplex constraints.",
+      "definitions": "Fin 6 indexes the six entries in Equation (7), so the unweighted finite sum ranges over the full ranking vector.",
+      "dependencies": "The hypothesis uses finite indexing, the real order and a finite sum supplied by Mathlib.",
+      "hypotheses": "A candidate profile must have six nonnegative real entries whose sum is exactly one, as in the simplex in Problem 5.",
+      "nonvacuity": "The point mass at XYZ belongs to the simplex. Proposition 1 supplies a further example with several positive coordinates.",
+      "quantifiers": "Every function on the six ranks with values in the real numbers is considered. Each coordinate is tested for nonnegativity.",
+      "scope_and_credit": "Bozóki, Csató and Temesi specify the simplex domain in Section 5. Every point in that domain is an input to their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie satisfies none of the six orders. In a realization the disjoint strict orders carry total mass one, so ties have probability zero.",
+      "clause": "strict-rankings",
+      "conclusion": "The real value of the measure of each event is its Equation (7) probability. Equality of profiles imposes all six equalities.",
+      "definitions": "The role indices 0, 1 and 2 denote X, Y and Z. The six rows are XYZ, XZY, YXZ, YZX, ZXY and ZYX, each read from greatest to least.",
+      "dependencies": "The target defines the role table and uses Mathlib Measure.real to read the event probabilities.",
+      "hypotheses": "Each strict order defines a measurable event when the three coordinate functions to the reals are measurable.",
+      "nonvacuity": "Constant variables X = 3, Y = 2 and Z = 1 give the whole sample space for XYZ and empty events for all other orders.",
+      "quantifiers": "For each of the six indices the event consists of the sample points satisfying both strict inequalities of the specified order.",
+      "scope_and_credit": "Equation (7) fixes the order of the coordinates and its following paragraph observes automatic tie-freeness. Both belong to the authors’ formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumptions accommodate atomic and continuous laws and zero profile coordinates. The prescribed strict-profile mass makes the variables tie-free almost surely.",
+      "clause": "arbitrary-real-realizations",
+      "conclusion": "Any witness to the existence in Problem 5 forces finiteTest15 membership. The universal implication over witnesses gives the implication from existence.",
+      "definitions": "The function X assigns one real-valued coordinate to each of three roles. The indexed independence predicate gives mutual independence of these variables.",
+      "dependencies": "Mathlib provides probability measures, measurability and indexed independence. The frozen target supplies the profile definition and finite test.",
+      "hypotheses": "Each of the variables is measurable, the measure is probabilistic, independence is joint and the full realRankProfile equals v.",
+      "nonvacuity": "Three distinct constants on a one-point probability space are measurable and mutually independent, and their profile makes the necessity implication applicable.",
+      "quantifiers": "At each simplex profile the first implication covers all measurable sample spaces in the target universe, all probability measures and all real triples.",
+      "scope_and_credit": "The original authors ask about arbitrary independent real variables. The necessity of the fifteen-label finite criterion is due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries and supports of size below five are allowed. In a passing simplex profile, shared positive atoms would introduce positive tie mass under the product law.",
+      "clause": "finite-weights",
+      "conclusion": "The finite test demands a triple of normalized sparse weights shared across all six rank equations.",
+      "definitions": "Adding one identifies Fin 15 with labels 1 through 15. Each filter counts distinct labels carrying strictly positive mass for that role.",
+      "dependencies": "Finite summation and the cardinality of the positive part of the universal label finset express normalization and the support restrictions.",
+      "hypotheses": "Each of the three real weight functions is nonnegative, sums to one, and has at most five positive entries.",
+      "nonvacuity": "Point masses at three distinct labels provide normalized weights of support size one, which are admitted by every cap.",
+      "quantifiers": "For each passing profile there is one existential weight function per role on the fifteen common ordered labels, with each cap applied separately.",
+      "scope_and_credit": "The paper defines faces as positive-probability values on page 2. TrureTuring specifies the shared fifteen labels and the three five-face caps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal labels are excluded by the strict comparisons. Terms with zero weights vanish, allowing ranking probabilities of zero.",
+      "clause": "cubic-profile",
+      "conclusion": "The vector equality in finiteTest15 imposes the cubic equations for XYZ, XZY, YXZ, YZX, ZXY and ZYX in that order.",
+      "definitions": "The indices x, y and z in rankMass correspond to i, j and k in the manuscript. The conditions z < y and y < x select exactly the terms of the written sum.",
+      "dependencies": "Finite sums, real multiplication and the strict order on Fin 15 define the formula. Independence supplies the product law interpretation.",
+      "hypotheses": "A row multiplies one weight from each of the three normalized distributions in the order prescribed by Equation (7).",
+      "nonvacuity": "Point masses at 3, 2 and 1 for X, Y and Z give precisely one XYZ product of value one and five zero sums.",
+      "quantifiers": "All six equalities hold for the same triple of witnesses. Each sum ranges over every triple of labels with the role-specific ordering.",
+      "scope_and_credit": "Equation (7) sets the ranking order. The paper calculates probabilities by products and sums for specific dice, and TrureTuring uses the calculation in its complete criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes passing profiles with zero coordinates. The strict orders exhaust mass one, so the realization is automatically tie-free.",
+      "clause": "finite-realization",
+      "conclusion": "Sufficiency supplies an actual probability measure and measurable, mutually independent variables whose ranking profile equals v.",
+      "definitions": "A sample point of type Fin 3 → Fin 15 specifies one label per role. The witness gives real-valued random variables on that common finite space.",
+      "dependencies": "Mathlib supplies the finite measurable space, measures and indexed independence. The pinned theorem uses the product law of the passing weights to realize the profile.",
+      "hypotheses": "The hypothesis is membership in finiteTest15, supplying normalized sparse weights that match all six coordinates of the given simplex profile.",
+      "nonvacuity": "The product of three distinct one-label point masses on the triple space gives measurable independent coordinates and a simplex vertex.",
+      "quantifiers": "For every passing simplex profile the second implication gives a measure and three real-valued functions on the space of label triples.",
+      "scope_and_credit": "The converse for the full simplex is proved by TrureTuring. The authors’ Theorem 12 concerns fixed interlacing with r = 0 and v₁, v₂ positive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "722f2a25a57f42629ebfa6a24edaaaed8ebe9cb914119f454c4d05557a061105",
+  "repository": "lean4human/L4H-20261209-134409-0BF0-BozokiCsatoTemesiRankingProfile",
+  "reviewer_operation": "site-review-AldMPUA7P4lGrgc2x7EMcT6EZSvgZUMlx1qFZpq3nPc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 5 on page 6 ranges over the full simplex and asks for independent real variables with all six probabilities in Equation (7). The frozen target covers these quantifiers and events, with tie-freeness following from disjointness and total mass one. The manuscript states the fifteen-label cubic criterion as the proposed answer. The frozen target checks both necessity over arbitrary realizations and sufficiency by a finite realization. The paper’s Theorems 6 and 12 cover pairwise marginals and a specified interlaced branch respectively. The further branch, boundary, fixed-support coverage and support-bound questions have their own source coordinates.",
+  "source_digest": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a",
+  "target_id": "proposition"
+}
