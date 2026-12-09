@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be a vector of nonnegative real numbers with sum one.",
+      "id": "simplex",
+      "lean_fragment": "∀ (v : Fin 6 → ℝ), ((∀ t, 0 ≤ v t) ∧ ∑ t, v t = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(v=(v_{XYZ},v_{XZY},v_{YXZ},v_{YZX},v_{ZXY},v_{ZYX})\\) be a vector of nonnegative real numbers with sum one. For a permutation \\(ABC\\) of the roles \\(X,Y,Z\\), the coordinate \\(v_{ABC}\\) refers to the strictly decreasing order \\(A>B>C\\).",
+      "id": "strict-rankings",
+      "lean_fragment": "def BozokiCsatoTemesi.rankOrder : Fin 6 → Fin 3 → Fin 3 :=\n  ![![0, 1, 2], ![0, 2, 1], ![1, 0, 2], ![1, 2, 0], ![2, 0, 1], ![2, 1, 0]]\n\n/-- The real probability of each strict ranking of three random variables. -/\nnoncomputable def BozokiCsatoTemesi.realRankProfile {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) (X : Fin 3 → Ω → ℝ) : Fin 6 → ℝ :=\n  fun t => μ.real {ω | X (BozokiCsatoTemesi.rankOrder t 1) ω <\n      X (BozokiCsatoTemesi.rankOrder t 0) ω ∧\n    X (BozokiCsatoTemesi.rankOrder t 2) ω < X (BozokiCsatoTemesi.rankOrder t 1) ω}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When do there exist mutually independent real-valued random variables \\(X,Y,Z\\) on a common probability space with \\(\\Pr(A>B>C)=v_{ABC}\\) for all six orders?",
+      "id": "arbitrary-real-realizations",
+      "lean_fragment": "(∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Fin 3 → Ω → ℝ), (∀ i, Measurable (X i)) → iIndepFun X μ →\n      BozokiCsatoTemesi.realRankProfile μ X = v → v ∈ BozokiCsatoTemesi.finiteTest15)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are three weight functions \\(p_X,p_Y,p_Z\\) on \\(\\{1,\\ldots,15\\}\\), each nonnegative, of total mass one, and positive at at most five labels",
+      "id": "finite-weights",
+      "lean_fragment": "def BozokiCsatoTemesi.isProbability (p : Fin 15 → ℝ) : Prop :=\n  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1\n\n/-- The profiles given by the six cubic equations with at most five faces per die. -/\ndef BozokiCsatoTemesi.finiteTest15 : Set (Fin 6 → ℝ) :=\n  {v | ∃ a b c : Fin 15 → ℝ,\n    BozokiCsatoTemesi.isProbability a ∧\n    BozokiCsatoTemesi.isProbability b ∧\n    BozokiCsatoTemesi.isProbability c ∧\n    (Finset.univ.filter fun i => 0 < a i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < b i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < c i).card ≤ 5 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every order \\(ABC\\),\n\\[\nv_{ABC}=\\sum_{1\\le k<j<i\\le15}p_A(i)p_B(j)p_C(k).\n\\]",
+      "id": "cubic-profile",
+      "lean_fragment": "def BozokiCsatoTemesi.rankMass (a b c : Fin 15 → ℝ) : ℝ :=\n  ∑ x, ∑ y, ∑ z, if z < y ∧ y < x then a x * b y * c z else 0\n\n/-- Nonnegative weights of total mass one. -/\ndef BozokiCsatoTemesi.isProbability (p : Fin 15 → ℝ) : Prop :=\n  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1\n\n/-- The profiles given by the six cubic equations with at most five faces per die. -/\ndef BozokiCsatoTemesi.finiteTest15 : Set (Fin 6 → ℝ) :=\n  {v | ∃ a b c : Fin 15 → ℝ,\n    BozokiCsatoTemesi.isProbability a ∧\n    BozokiCsatoTemesi.isProbability b ∧\n    BozokiCsatoTemesi.isProbability c ∧\n    (Finset.univ.filter fun i => 0 < a i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < b i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < c i).card ≤ 5 ∧\n    ![BozokiCsatoTemesi.rankMass a b c, BozokiCsatoTemesi.rankMass a c b,\n      BozokiCsatoTemesi.rankMass b a c, BozokiCsatoTemesi.rankMass b c a,\n      BozokiCsatoTemesi.rankMass c a b, BozokiCsatoTemesi.rankMass c b a] = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this equivalent to the following finite criterion?",
+      "id": "finite-realization",
+      "lean_fragment": "(v ∈ BozokiCsatoTemesi.finiteTest15 →\n      ∃ (μ : Measure (Fin 3 → Fin 15)) (X : Fin 3 → (Fin 3 → Fin 15) → ℝ),\n        IsProbabilityMeasure μ ∧ (∀ i, Measurable (X i)) ∧ iIndepFun X μ ∧\n          BozokiCsatoTemesi.realRankProfile μ X = v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e765558c3b17632c0c27d1d32c44039b93d44292",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes realizability by six cubic equations for three normalized weight functions on fifteen ordered labels, each with at most five positive weights. Necessity covers arbitrary real laws and sufficiency gives a finite realization.",
+      "credit": "Sándor Bozóki, László Csató and József Temesi pose Problem 5 in arXiv:2611.23308v1, Section 5, Equation (7). They prove a criterion on a specified interlaced branch. TrureTuring gives the fifteen-label criterion in RankingProfileRealization.problem_five.",
+      "motivation": "Problem 5 asks when three independent real variables realize a specified complete ranking distribution. Example 11 shows that feasible pairwise marginals can accompany an impossible six-coordinate profile.",
+      "statement": "Let \\(v=(v_{XYZ},v_{XZY},v_{YXZ},v_{YZX},v_{ZXY},v_{ZYX})\\) be a vector of nonnegative real numbers with sum one. For a permutation \\(ABC\\) of the roles \\(X,Y,Z\\), the coordinate \\(v_{ABC}\\) refers to the strictly decreasing order \\(A>B>C\\).\n\nWhen do there exist mutually independent real-valued random variables \\(X,Y,Z\\) on a common probability space with \\(\\Pr(A>B>C)=v_{ABC}\\) for all six orders? Is this equivalent to the following finite criterion?\n\nThere are three weight functions \\(p_X,p_Y,p_Z\\) on \\(\\{1,\\ldots,15\\}\\), each nonnegative, of total mass one, and positive at at most five labels, such that for every order \\(ABC\\),\n\\[\nv_{ABC}=\\sum_{1\\le k<j<i\\le15}p_A(i)p_B(j)p_C(k).\n\\]",
+      "title": "Bozóki–Csató–Temesi Problem 5 on the realization of complete ranking profiles"
+    },
+    "zh": {
+      "contribution": "冻结命题以三组归一化实权重的六条三次方程刻画可实现性。共用十五个有序标签，每组至多五个正权重。必要性涵盖任意实值分布，充分性给出有限实现。",
+      "credit": "Sándor Bozóki、László Csató 和 József Temesi 在 arXiv:2611.23308v1 第 5 节公式 (7) 提出问题 5，并在定理 12 处理固定交错支撑的指定分支。十五标签判据归于 TrureTuring 的 RankingProfileRealization.problem_five。",
+      "motivation": "问题 5 问三个相互独立的实值随机变量何时能给出指定的完整排序分布。例 11 展示了两两比较概率可实现、完整六坐标分布却不可实现的情形。",
+      "statement": "设 \\(v=(v_{XYZ},v_{XZY},v_{YXZ},v_{YZX},v_{ZXY},v_{ZYX})\\) 是各分量非负且总和为 \\(1\\) 的实向量。对于角色 \\(X,Y,Z\\) 的每个排列 \\(ABC\\)，分量 \\(v_{ABC}\\) 对应严格递减的次序 \\(A>B>C\\)。\n\n何时存在定义在同一概率空间上的三个相互独立的实值随机变量 \\(X,Y,Z\\)，使六个次序均满足 \\(\\Pr(A>B>C)=v_{ABC}\\)？这是否等价于下面的有限判据？\n\n存在定义在 \\(\\{1,\\ldots,15\\}\\) 上的三个权重函数 \\(p_X,p_Y,p_Z\\)，每个函数的取值均非负、总和为 \\(1\\)，且至多在五个标签上取正值，并且对每个次序 \\(ABC\\) 都有\n\\[\nv_{ABC}=\\sum_{1\\le k<j<i\\le15}p_A(i)p_B(j)p_C(k).\n\\]",
+      "title": "Bozóki–Csató–Temesi 问题 5：完全排序分布的实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134409-0BF0-BozokiCsatoTemesiRankingProfile",
+  "review_scope": {
+    "boundary_cases": "Zeros are allowed in the candidate profile and weights. The six disjoint strict orders have sum-one probability in a realization, so ties occur with probability zero.",
+    "correspondence": {
+      "conclusion": "Every real realization of a simplex profile passes the test, and each passing profile has an independent realization on the finite space of label triples.",
+      "correspondence": "The first implication establishes necessity from any witness to the source existence question. The second produces such a witness from each passing profile, establishing an exact criterion.",
+      "definitions": "The target uses the paper’s decreasing role order and encodes each event with two strict real inequalities. The finite test uses three distributions on the common ordered Fin 15 label set.",
+      "hypotheses": "The profile lies in the full simplex. A realization uses measurable, mutually independent real variables on a common probability space. The test uses normalized nonnegative weights with a separate five-point cap for each role.",
+      "reviewer": "site-review-AldMPUA7P4lGrgc2x7EMcT6EZSvgZUMlx1qFZpq3nPc",
+      "scope": "The equivalence covers all six-coordinate simplex profiles including its boundary. The probabilistic necessity permits arbitrary measurable real laws.",
+      "source_statement": "Problem 5 and Equation (7) on printed page 6 ask which nonnegative six-coordinate vectors of sum one occur as strict ranking probabilities of independent real variables."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own rank table, ranking probabilities and finite test. The proof separately imports the pinned RankingProfileRealization module.",
+    "domains": "The real variables may have general measurable laws. Both the profile coordinates and the grid weights are real. The ordered labels stand for 1 through 15.",
+    "nonvacuity": "Distinct deterministic values give simplex vertices and passing finite weights. Proposition 1 gives a realizable profile with a zero coordinate, and Example 11 gives an unrealizable profile.",
+    "preparer": "site-publication-e765558c3b17632c0c27d1d32c44039b93d44292",
+    "reviewer": "site-review-AldMPUA7P4lGrgc2x7EMcT6EZSvgZUMlx1qFZpq3nPc",
+    "source_sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a",
+    "target_digest": "d3cc0967572be295957d5414d4df2951a13749365ed06e46af2b9a267f93c5e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sándor Bozóki",
+      "László Csató",
+      "József Temesi"
+    ],
+    "locator": "arXiv:2611.23308v1, §5, Problem 5 and Equation (7), printed p. 6.",
+    "path": "README.md",
+    "prior_credit": "Bozóki, Csató and Temesi cite Trybuła’s pairwise criterion in Theorem 6, show in Example 11 that pairwise feasibility can miss a full-profile obstruction, and characterize a restricted interlaced-support branch in Theorem 12. The TrureTuring contributors give the full criterion in RankingProfileRealization.problem_five, using fifteen ordered labels and at most five positive weights per variable.",
+    "revision": "e765558c3b17632c0c27d1d32c44039b93d44292",
+    "sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a"
+  },
+  "source_digest": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a",
+  "sources": {
+    "README.md": {
+      "sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\nuniverse u\n\n/-- Roles in decreasing order for the coordinates XYZ, XZY, YXZ, YZX, ZXY, ZYX. -/\ndef BozokiCsatoTemesi.rankOrder : Fin 6 → Fin 3 → Fin 3 :=\n  ![![0, 1, 2], ![0, 2, 1], ![1, 0, 2], ![1, 2, 0], ![2, 0, 1], ![2, 1, 0]]\n\n/-- The real probability of each strict ranking of three random variables. -/\nnoncomputable def BozokiCsatoTemesi.realRankProfile {Ω : Type*} [MeasurableSpace Ω]\n    (μ : Measure Ω) (X : Fin 3 → Ω → ℝ) : Fin 6 → ℝ :=\n  fun t => μ.real {ω | X (BozokiCsatoTemesi.rankOrder t 1) ω <\n      X (BozokiCsatoTemesi.rankOrder t 0) ω ∧\n    X (BozokiCsatoTemesi.rankOrder t 2) ω < X (BozokiCsatoTemesi.rankOrder t 1) ω}\n\n/-- The probability of a strictly decreasing draw from three finite weights. -/\ndef BozokiCsatoTemesi.rankMass (a b c : Fin 15 → ℝ) : ℝ :=\n  ∑ x, ∑ y, ∑ z, if z < y ∧ y < x then a x * b y * c z else 0\n\n/-- Nonnegative weights of total mass one. -/\ndef BozokiCsatoTemesi.isProbability (p : Fin 15 → ℝ) : Prop :=\n  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1\n\n/-- The profiles given by the six cubic equations with at most five faces per die. -/\ndef BozokiCsatoTemesi.finiteTest15 : Set (Fin 6 → ℝ) :=\n  {v | ∃ a b c : Fin 15 → ℝ,\n    BozokiCsatoTemesi.isProbability a ∧\n    BozokiCsatoTemesi.isProbability b ∧\n    BozokiCsatoTemesi.isProbability c ∧\n    (Finset.univ.filter fun i => 0 < a i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < b i).card ≤ 5 ∧\n    (Finset.univ.filter fun i => 0 < c i).card ≤ 5 ∧\n    ![BozokiCsatoTemesi.rankMass a b c, BozokiCsatoTemesi.rankMass a c b,\n      BozokiCsatoTemesi.rankMass b a c, BozokiCsatoTemesi.rankMass b c a,\n      BozokiCsatoTemesi.rankMass c a b, BozokiCsatoTemesi.rankMass c b a] = v}\n\n/-- Bozóki–Csató–Temesi, Problem 5. A simplex profile passes the finite test\nwhenever it has a real realization, and a passing profile has a finite realization. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (v : Fin 6 → ℝ), ((∀ t, 0 ≤ v t) ∧ ∑ t, v t = 1) →\n    (∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Fin 3 → Ω → ℝ), (∀ i, Measurable (X i)) → iIndepFun X μ →\n      BozokiCsatoTemesi.realRankProfile μ X = v → v ∈ BozokiCsatoTemesi.finiteTest15) ∧\n    (v ∈ BozokiCsatoTemesi.finiteTest15 →\n      ∃ (μ : Measure (Fin 3 → Fin 15)) (X : Fin 3 → (Fin 3 → Fin 15) → ℝ),\n        IsProbabilityMeasure μ ∧ (∀ i, Measurable (X i)) ∧ iIndepFun X μ ∧\n          BozokiCsatoTemesi.realRankProfile μ X = v)\n",
+    "state": "preparing",
+    "target_digest": "d3cc0967572be295957d5414d4df2951a13749365ed06e46af2b9a267f93c5e8"
+  },
+  "target_id": "proposition"
+}
