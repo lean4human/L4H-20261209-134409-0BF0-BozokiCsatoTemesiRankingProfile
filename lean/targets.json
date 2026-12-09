@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134409-0BF0-BozokiCsatoTemesiRankingProfile",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(v=(v_{XYZ},v_{XZY},v_{YXZ},v_{YZX},v_{ZXY},v_{ZYX})\\) be a vector of nonnegative real numbers with sum one. For a permutation \\(ABC\\) of the roles \\(X,Y,Z\\), the coordinate \\(v_{ABC}\\) refers to the strictly decreasing order \\(A>B>C\\).\n\nWhen do there exist mutually independent real-valued random variables \\(X,Y,Z\\) on a common probability space with \\(\\Pr(A>B>C)=v_{ABC}\\) for all six orders? Is this equivalent to the following finite criterion?\n\nThere are three weight functions \\(p_X,p_Y,p_Z\\) on \\(\\{1,\\ldots,15\\}\\), each nonnegative, of total mass one, and positive at at most five labels, such that for every order \\(ABC\\),\n\\[\nv_{ABC}=\\sum_{1\\le k<j<i\\le15}p_A(i)p_B(j)p_C(k).\n\\]",
+          "title": "Bozóki–Csató–Temesi Problem 5 on the realization of complete ranking profiles",
+          "value": "The criterion reduces the six ordering probabilities of arbitrary independent real variables to a bounded system of cubic equations in finite weights, including profiles with vanishing coordinates."
+        },
+        "zh": {
+          "statement": "设 \\(v=(v_{XYZ},v_{XZY},v_{YXZ},v_{YZX},v_{ZXY},v_{ZYX})\\) 是各分量非负且总和为 \\(1\\) 的实向量。对于角色 \\(X,Y,Z\\) 的每个排列 \\(ABC\\)，分量 \\(v_{ABC}\\) 对应严格递减的次序 \\(A>B>C\\)。\n\n何时存在定义在同一概率空间上的三个相互独立的实值随机变量 \\(X,Y,Z\\)，使六个次序均满足 \\(\\Pr(A>B>C)=v_{ABC}\\)？这是否等价于下面的有限判据？\n\n存在定义在 \\(\\{1,\\ldots,15\\}\\) 上的三个权重函数 \\(p_X,p_Y,p_Z\\)，每个函数的取值均非负、总和为 \\(1\\)，且至多在五个标签上取正值，并且对每个次序 \\(ABC\\) 都有\n\\[\nv_{ABC}=\\sum_{1\\le k<j<i\\le15}p_A(i)p_B(j)p_C(k).\n\\]",
+          "title": "Bozóki–Csató–Temesi 问题 5：完全排序分布的实现",
+          "value": "这个判据把任意独立实值随机变量的六个排序概率化为有限权重上的定规模三次方程组，也涵盖有零分量的分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sándor Bozóki",
+          "László Csató",
+          "József Temesi"
+        ],
+        "locator": "arXiv:2611.23308v1, §5, Problem 5 and Equation (7), printed p. 6.",
+        "path": "README.md",
+        "prior_credit": "Bozóki, Csató and Temesi cite Trybuła’s pairwise criterion in Theorem 6, show in Example 11 that pairwise feasibility can miss a full-profile obstruction, and characterize a restricted interlaced-support branch in Theorem 12. The TrureTuring contributors give the full criterion in RankingProfileRealization.problem_five, using fifteen ordered labels and at most five positive weights per variable.",
+        "revision": "e765558c3b17632c0c27d1d32c44039b93d44292",
+        "sha256": "8c70280ec66e5dd95afa044d17595491dcb2002f0b10680cc48eb038bb9e2a4a"
+      },
+      "state": "preparing",
+      "target_digest": "d3cc0967572be295957d5414d4df2951a13749365ed06e46af2b9a267f93c5e8"
+    }
+  }
 }
