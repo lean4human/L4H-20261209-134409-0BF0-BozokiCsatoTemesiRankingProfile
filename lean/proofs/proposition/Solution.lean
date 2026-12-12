@@ -2,8 +2,6 @@
 import Target
 import D5.S3.Combinatorics.Dice.RankingProfileRealization
 
-universe u
-
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro v hv
   exact D5.S3.Combinatorics.Dice.RankingProfileRealization.problem_five v hv
